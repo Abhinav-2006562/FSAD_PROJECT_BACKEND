@@ -26,7 +26,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(originPatterns = {"http://localhost:*", "http://127.0.0.1:*"})
+@CrossOrigin(originPatterns = {
+        "http://localhost:*",
+        "http://127.0.0.1:*",
+        "https://*.vercel.app",
+        "https://fsad-project-db6z.vercel.app",
+        "https://fsad-project-xi.vercel.app"
+})
 public class ApiController {
     private final Map<String, Map<String, Object>> users = new ConcurrentHashMap<>();
     private final Map<String, Map<String, Object>> projects = new ConcurrentHashMap<>();
